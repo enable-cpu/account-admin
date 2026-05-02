@@ -175,6 +175,27 @@ docker run -d \
   account-admin
 ```
 
+### Docker Compose
+
+Copy `.env.example` to `.env`, then start with:
+
+```bash
+docker compose up -d --build
+```
+
+Stop it with:
+
+```bash
+docker compose down
+```
+
+The provided `docker-compose.yml`:
+
+- builds from the local `Dockerfile`
+- loads variables from `.env`
+- exposes `8088:8088`
+- restarts automatically unless stopped
+
 Then open:
 
 ```text
@@ -192,6 +213,7 @@ account-admin serve --listen 0.0.0.0:8088
 - `.env.example`: template environment file
 - `account-admin.service`: example systemd unit
 - `Dockerfile`: container image build file
+- `docker-compose.yml`: Compose deployment file
 
 ## Notes
 

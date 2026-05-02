@@ -1,0 +1,10 @@
+services:
+  account-admin:
+    build:
+      context: .
+    container_name: account-admin
+    ports:
+      - "8088:8088"
+    env_file:
+      - .env
+    restart: unless-stopped
