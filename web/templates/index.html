@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>account-admin</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1>account-admin</h1>
+        <p>Local web console for cleanup and batch testing.</p>
+      </div>
+      <div class="meta">
+        <div><strong>Listen:</strong> {{.Listen}}</div>
+        <div><strong>Base URL:</strong> {{.BaseURL}}</div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Filters</h2>
+      <form id="filters-form" class="grid">
+        <label>Status
+          <select name="status" id="status">
+            <option value="error">error</option>
+            <option value="active">active</option>
+          </select>
+        </label>
+        <label>Platform
+          <select name="platform" id="platform">
+            <option value="">All platforms</option>
+          </select>
+        </label>
+        <label>Type
+          <select name="type" id="type">
+            <option value="">All types</option>
+          </select>
+        </label>
+        <label>Group
+          <select name="group" id="group">
+            <option value="">All groups</option>
+          </select>
+        </label>
+        <label class="span-2">Search<input name="search" id="search"></label>
+        <div class="actions span-2">
+          <button type="submit">Preview accounts</button>
+          <button type="button" id="cleanup-btn">Run cleanup</button>
+          <button type="button" id="test-btn">Run batch test</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Accounts</h2>
+      <div id="accounts-summary" class="muted">No data loaded.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Platform</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Jobs</h2>
+      <div id="jobs-summary" class="muted">No jobs yet.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Kind</th>
+              <th>Status</th>
+              <th>Progress</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-body"></tbody>
+        </table>
+      </div>
+      <pre id="job-log" class="log"></pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
