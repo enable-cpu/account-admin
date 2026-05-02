@@ -146,10 +146,52 @@ systemctl status account-admin
 systemctl restart account-admin
 ```
 
+### Docker
+
+Build the image:
+
+```bash
+docker build -t account-admin .
+```
+
+Run it with environment variables:
+
+```bash
+docker run -d \
+  --name account-admin \
+  -p 8088:8088 \
+  -e SUB2API_BASE_URL=http://host.docker.internal:8080 \
+  -e SUB2API_ADMIN_KEY=replace-with-real-admin-key \
+  account-admin
+```
+
+Or mount a local `.env` file into `/app/.env`:
+
+```bash
+docker run -d \
+  --name account-admin \
+  -p 8088:8088 \
+  -v $(pwd)/.env:/app/.env:ro \
+  account-admin
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8088
+```
+
+The container starts with:
+
+```text
+account-admin serve --listen 0.0.0.0:8088
+```
+
 ## Provided deployment files
 
 - `.env.example`: template environment file
 - `account-admin.service`: example systemd unit
+- `Dockerfile`: container image build file
 
 ## Notes
 
