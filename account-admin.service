@@ -1,0 +1,15 @@
+[Unit]
+Description=Account Admin Web Console
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/subcli
+EnvironmentFile=/opt/subcli/.env
+ExecStart=/opt/subcli/account-admin serve --listen 127.0.0.1:8088
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
